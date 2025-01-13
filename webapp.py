@@ -11,8 +11,8 @@ import sys
  
 app = Flask(__name__)
 
-app.debug = False #Change this to False for production
-#os.environ['OAUTHLIB_INSECURE_TRANSPORT'] = '1' #Remove once done debugging
+app.debug = True #Change this to False for production
+os.environ['OAUTHLIB_INSECURE_TRANSPORT'] = '1' #Remove once done debugging
 
 app.secret_key = os.environ['SECRET_KEY'] #used to sign session cookies
 oauth = OAuth(app)
@@ -32,10 +32,10 @@ github = oauth.remote_app(
 )
 
 #Connect to database
-url = os.environ["MONGO_CONNECTION_STRING"]
+"""url = os.environ["MONGO_CONNECTION_STRING"]
 client = pymongo.MongoClient(url)
 db = client[os.environ["MONGO_DBNAME"]]
-collection = db['posts'] #TODO: put the name of the collection here
+collection = db['posts'] #TODO: put the name of the collection here"""
 
 # Send a ping to confirm a successful connection
 try:
@@ -58,7 +58,7 @@ def home():
 #redirect to GitHub's OAuth page and confirm callback URL
 @app.route('/login')
 def login():   
-    return github.authorize(callback=url_for('authorized', _external=True, _scheme='https')) #callback URL must match the pre-configured callback URL
+    return github.authorize(callback=url_for('authorized', _external=True, _scheme='http')) #callback URL must match the pre-configured callback URL
 
 @app.route('/logout')
 def logout():
@@ -100,6 +100,28 @@ def renderPage2():
 @github.tokengetter
 def get_github_oauth_token():
     return session['github_token']
+    
+@app.route('/page3')
+def renderPage3():
+    
+    Suspect= request.args.get("Suspect")
+    Weapon= request.args.get("Weapon")
+    Room= request.args.get("Room")
+    
+    
+    correctSuspect= "Scarlett"
+    correctWeapon= "Candlestick"
+    correctRoom= "Ballroom"
+    
+    outcome=""
+    if Suspect==correctSuspect and Room==correctRoom and  Weapon==correctWeapon:
+        outcome="solved the mystery!"
+    else:
+        outcome="failed! The murderer is still out there..."
+    
+    
+    
+    return render_template('page3.html', outcome=outcome)
 
 
 if __name__ == '__main__':
