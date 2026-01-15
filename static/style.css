@@ -1,1 +1,217 @@
+/* 
+#game_message { 
+    font-weight: bold;
+}
+input:disabled, button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
 
+p#example1 {
+    font-size: 15px;
+    background-color: #fc796f;
+    border: 4px solid #fc1d0d;
+    margin-top: 3em;
+    padding: 1em;
+    text-align: center;
+    width: 30%;
+}
+
+p#example2 {
+    font-size: 15px;
+    background-color: #fcf5a4;
+    border: 4px solid #fae60a;
+    margin-top: 3em;
+    padding: 1em;
+    text-align: center;
+    width: 30%;
+}
+
+p#example3 {
+    font-size: 15px;
+    background-color: #a8faa5;
+    border: 4px solid #12d90b;
+    margin-top: 3em;
+    padding: 1em;
+    text-align: center;
+    width: 30%;
+}
+
+h4#two {
+  text-decoration-line: underline;
+  text-decoration-color: #fc1d0d;
+  text-decoration-style: double;
+}
+
+h4#ninetythree {
+  text-decoration-line: underline;
+  text-decoration-color: #fae60a;
+  text-decoration-style: double;
+}
+
+h4#eightyfour{
+  text-decoration-line: underline;
+  text-decoration-color: #12d90b;
+  text-decoration-style: double;
+}
+
+div#homepage {
+  margin-top: 80px;
+  margin-bottom: 100px;
+  margin-right: 80px;
+  margin-left: 80px;
+}
+
+h1 {
+  text-align: center;
+}
+
+div#scoreboardpage {
+  margin-top: 80px;
+  margin-bottom: 100px;
+  margin-right: 80px;
+  margin-left: 80px;
+}
+ */
+ /* #011F4B
+ 
+    #03396C
+    
+    #005B96
+    #6497B1
+    #B3CDE0 */
+ /* body and most text */
+ 
+ 
+ /* I am using most of this code from my secure quiz web app
+    however I am making sure to add more details, change colors
+    to match the aesthetics and edit otherwise as needed */
+ 
+body {
+  background-color: B3CDE0;
+  color: #B3CDE0;
+  font-family: Ariel, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* content portion */
+#content {
+  max-width: 900px;
+  margin: 2em auto;
+  padding: 2em;
+  background-color: #011F4B;
+  color: B3CDE0;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+/* footer */
+div#footer {
+  font-size: 0.9em;
+  background-color: #6497B1;
+  color: B3CDE0;
+  border: 2px solid #005B96;
+  border-radius: 12px;
+  margin: 3em auto 0 auto;
+  padding: 1em;
+  text-align: center;
+}
+
+/* link buttons */
+a.button {
+  display: inline-block;
+  padding: 0.6em 1.2em;
+  margin: 0.5em 0;
+  background-color: #03396C;
+  color: #B3CDE0;
+  text-decoration: none;
+  border-radius: 12px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+a.button:hover {
+  background-color: #6497B1;
+  color: #B3CDE0;
+}
+
+/* Input Fields */
+input[type="text"], select {
+  padding: 0.5em;
+  margin: 0.5em 0;
+  border-radius: 10px;
+  border: 1px solid #6497B1;
+}
+
+/* submit buttons */
+input[type="submit"] {
+  padding: 0.5em 1em;
+  border-radius: 12px;
+  border: none;
+  background-color: #03396C;
+  color: #000000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+input[type="submit"]:hover {
+  background-color: #6497B1;
+  color: #B3CDE0;
+}
+
+h1, h2, h3 {
+  color: B3CDE0;
+}
+
+a:link, a:visited {
+  background-color: #03396C;
+  color: #B3CDE0;
+  padding: 6px 15px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  border-radius: 10px;
+}
+
+a:hover, a:active {
+  background-color: #6497B1;
+  border-radius: 10px;
+  color: #B3CDE0;
+}
+
+img {
+  width: 250px;
+  height: 175px;
+  border-radius: 10px;
+  border: 4px solid #03396C;
+}
+
+nav ul {
+  display: flex;
+  list-style-type: none;
+  padding: 5px;
+  margin: 5px;
+  gap: 20px;
+}
+ 
+img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+footer {
+  text-align: center;
+  font-size: 10px;
+}
+
+body {
+	background-color: #fff4e4;
+	font-family: Ariel, sans-serif;
+	margin: 0;
+	padding: 0;
+	font-family: 'Cinzel', serif;
+}
+ 
