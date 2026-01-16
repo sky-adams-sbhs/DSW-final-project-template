@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% set active_page = "playhere" %}
+
+{% block title %}Play Here{% endblock %}
+
+{% block content %}
+  <h1>Number Guess!</h1>
+  
+  <!-- ><script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  </script>
+  -->
+  <script src="/static/script.js"></script>
+  
+  <div id="game_message">
+    <strong>{{ message | safe }}</strong>
+    {% if guesses_left is defined and guesses_left > 0 and won != True %}
+	  You have <strong>{{ guesses_left }}</strong> guesses left.
+	{% endif %}
+  </div>
+  
+  {% if 'correct!' not in message|lower and 'game over' not in message|lower %}
+    <form action="/playhere" method="POST">
+      <label for="user_input">Enter your guess (0 to 99):</label>
+      <input type="number" id="user_input" name="user_input" min="0" max="99" required autofocus>
+      <button type="submit">Send</button>
+    </form>
+  {% endif %}
+  
+  <hr>
+  
+  <p> Your History: </p>
+  {% if history %}
+    <ul>
+      {% for entry in history | reverse %}
+        <li>{{ entry }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No guesses yet</p>
+  {% endif %}
+    <!-- ><form action="/response" method="POST">
+        <label for="user_input">Message:</label>
+        <input type="text" id="user_input" name="user_input" required>
+        <button type="submit">Send</button>
+	</form>
+	-->
+	
+	<hr>
+
+{% endblock %}
